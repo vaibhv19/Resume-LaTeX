@@ -1,4 +1,4 @@
-%-------------------------
+﻿%-------------------------
 % Resume in Latex
 % Author : Vaibhav Gupta
 % Track  : Frontend Developer
@@ -11,7 +11,6 @@
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
@@ -19,7 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
@@ -63,10 +61,9 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \textbf{#1} $|$ \textit{\small #3} \\
+    \textit{\small #4} $|$ \textit{\small #2}
+    \vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -78,9 +75,8 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
+    \small #1 $|$ \textbf{\small #2}
+    \vspace{-3pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -98,17 +94,28 @@
 
 \begin{document}
 
-%----------HEADING----------
+%----------HEADING (icons removed, plain visible text)----------
 
 \begin{center}
     {\Huge \scshape Vaibhav Gupta} \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +91 92080 12172 ~
-    \href{mailto:vaibhv19.business@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{Email}} ~
-    \href{https://linkedin.com/in/vaibhv19}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
-    \href{https://github.com/vaibhv19}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://vaibhv19.dev}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \small Greater Noida, India $|$ +91 92080 12172 $|$
+    \href{mailto:vaibhv19.business@gmail.com}{vaibhv19.business@gmail.com} $|$
+    \href{https://linkedin.com/in/vaibhv19}{linkedin.com/in/vaibhv19} $|$
+    \href{https://github.com/vaibhv19}{github.com/vaibhv19} $|$
+    \href{https://vaibhv19.dev}{vaibhv19.dev}
     \vspace{-8pt}
 \end{center}
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript, TypeScript, Java, SQL} \\
+     \textbf{Frontend}{: React 19, Next.js, Tailwind CSS, Zustand, TanStack Query, Vite} \\
+     \textbf{Tools \& Deployment}{: Git, Docker, Vercel, AWS (EC2, S3), CI/CD, Web Workers / WASM} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -122,47 +129,6 @@
     \small{\item{\textbf{Coursework:} Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Network}}
     \vspace{-10pt}
 \end{itemize}
-
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0in, label={}]
-    \small{\item{
-     \textbf{Languages}{: JavaScript, TypeScript, Java, SQL} \\
-     \textbf{Frontend}{: React 19, Next.js, Tailwind CSS, Zustand, TanStack Query, Vite} \\
-     \textbf{Tools \& Deployment}{: Git, Docker, Vercel, AWS (EC2, S3), CI/CD, Web Workers / WASM} \\
-    }}
- \end{itemize}
- \vspace{-12pt}
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
-\resumeProjectHeading
-    {\textbf{Trajectory} $|$ \href{https://github.com/vaibhv19/trajectory}{\underline{GitHub}} $|$ \href{https://trajectory.vaibhv19.dev}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed the React 19/TypeScript frontend for a full-stack career operating system, structuring a feature-based SPA with TanStack Query for server-state caching and Zustand for client state (auth, theme, sidebar) kept in sync across the app.}
-        \resumeItem{Resolved a token-refresh race condition in the API client by implementing an in-flight refresh mutex with a subscriber queue, so concurrent authenticated requests pause and resolve safely against a single \texttt{/auth/refresh} call instead of triggering duplicate rotations.}
-        \resumeItem{Built a global Ctrl+K command palette for keyboard-driven navigation and a 3-way OS-aware theme cycler (light/dark/system) using \texttt{matchMedia}, alongside Recharts-based dashboards visualizing pipeline conversion funnels and response rates.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{CheckMate} $|$ \href{https://github.com/vaibhv19/Check-Mate-Analyse}{\underline{GitHub}} $|$ \href{https://checkmate.vaibhv19.dev}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a local-first chess analysis workbench in React 19 and TypeScript, running Stockfish 16 compiled to WebAssembly inside a dedicated Web Worker to keep CPU-intensive engine search fully isolated from the UI thread.}
-        \resumeItem{Implemented an interrupt-dominant UCI protocol bridge that halts stale engine searches on move navigation, keeping piece-dragging and rapid game traversal responsive.}
-        \resumeItem{Built a non-destructive "What-If" sandbox for exploring alternative move branches, custom PGN parsing/validation, and centipawn-loss move classification visualized via an interactive Recharts evaluation curve, backed by a 19-test Vitest suite.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{1nfinity} $|$ \href{https://1nfinity.online}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed the production website for an influencer-marketing agency using Next.js (App Router) and Tailwind CSS, featuring marquee and scroll motion, embedded video, and consultation call-to-action flows.}
-        \resumeItem{Implemented a working contact form with Resend email delivery, plus Google Analytics 4 and Search Console/Bing integration to track traffic and indexing from launch.}
-        \resumeItem{Ran a QA audit across SEO and performance standards before launch, then deployed on Vercel with Cloudflare DNS and a custom domain.}
-    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
 
 %-----------INTERNSHIP / TRAINING PROGRAM-----------
 \section{Internship/Training Program}
@@ -191,11 +157,41 @@
   \resumeSubHeadingListEnd
 \vspace{-12pt}
 
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-3pt}
+    \resumeSubHeadingListStart
+\resumeProjectHeading
+    {\textbf{Trajectory} $|$ \href{https://github.com/vaibhv19/trajectory}{\underline{github.com/vaibhv19/trajectory}} $|$ \href{https://trajectory.vaibhv19.dev}{\underline{trajectory.vaibhv19.dev}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed the React 19/TypeScript frontend for a full-stack career operating system, structuring a feature-based SPA with TanStack Query for server-state caching and Zustand for client state (auth, theme, sidebar) kept in sync across the app.}
+        \resumeItem{Resolved a token-refresh race condition in the API client by implementing an in-flight refresh mutex with a subscriber queue, so concurrent authenticated requests pause and resolve safely against a single \texttt{/auth/refresh} call instead of triggering duplicate rotations.}
+        \resumeItem{Built a global Ctrl+K command palette for keyboard-driven navigation and a 3-way OS-aware theme cycler (light/dark/system) using \texttt{matchMedia}, alongside Recharts-based dashboards visualizing pipeline conversion funnels and response rates.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{CheckMate} $|$ \href{https://github.com/vaibhv19/Check-Mate-Analyse}{\underline{github.com/vaibhv19/Check-Mate-Analyse}} $|$ \href{https://checkmate.vaibhv19.dev}{\underline{checkmate.vaibhv19.dev}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a local-first chess analysis workbench in React 19 and TypeScript, running Stockfish 16 compiled to WebAssembly inside a dedicated Web Worker to keep CPU-intensive engine search fully isolated from the UI thread.}
+        \resumeItem{Implemented an interrupt-dominant UCI protocol bridge that halts stale engine searches on move navigation, keeping piece-dragging and rapid game traversal responsive.}
+        \resumeItem{Built a non-destructive "What-If" sandbox for exploring alternative move branches, custom PGN parsing/validation, and centipawn-loss move classification visualized via an interactive Recharts evaluation curve, backed by a 19-test Vitest suite.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{1nfinity} $|$ \href{https://1nfinity.online}{\underline{1nfinity.online}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed the production website for an influencer-marketing agency using Next.js (App Router) and Tailwind CSS, featuring marquee and scroll motion, embedded video, and consultation call-to-action flows.}
+        \resumeItem{Implemented a working contact form with Resend email delivery, plus Google Analytics 4 and Search Console/Bing integration to track traffic and indexing from launch.}
+        \resumeItem{Ran a QA audit across SEO and performance standards before launch, then deployed on Vercel with Cloudflare DNS and a custom domain.}
+    \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-12pt}
+
 %-----------ACHIEVEMENTS-----------
 \section{Achievements}
       \resumeItemListStart
 \resumeItem{Built 11+ software projects across AI, distributed systems, and full-stack development, each shipped as either a live deployment or a run-ready open-source repository.}
-  \vspace{-16pt}
+  \vspace{-4pt}
 \resumeItem{Solved 300+ algorithmic problems on LeetCode, with continued daily practice across core data structures and algorithmic patterns.}
      \resumeItemListEnd
 \end{document}

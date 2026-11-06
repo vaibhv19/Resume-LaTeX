@@ -1,4 +1,4 @@
-%-------------------------
+﻿%-------------------------
 % Resume in Latex
 % Author : Vaibhav Gupta
 % Track  : Python Full Stack
@@ -11,7 +11,6 @@
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
@@ -19,7 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
@@ -63,10 +61,9 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \textbf{#1} $|$ \textit{\small #3} \\
+    \textit{\small #4} $|$ \textit{\small #2}
+    \vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -78,9 +75,8 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
+    \small #1 $|$ \textbf{\small #2}
+    \vspace{-3pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -98,17 +94,30 @@
 
 \begin{document}
 
-%----------HEADING----------
+%----------HEADING (icons removed, plain visible text)----------
 
 \begin{center}
     {\Huge \scshape Vaibhav Gupta} \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +91 92080 12172 ~
-    \href{mailto:vaibhv19.business@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{Email}} ~
-    \href{https://linkedin.com/in/vaibhv19}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
-    \href{https://github.com/vaibhv19}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://vaibhv19.dev}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \small Greater Noida, India $|$ +91 92080 12172 $|$
+    \href{mailto:vaibhv19.business@gmail.com}{vaibhv19.business@gmail.com} $|$
+    \href{https://linkedin.com/in/vaibhv19}{linkedin.com/in/vaibhv19} $|$
+    \href{https://github.com/vaibhv19}{github.com/vaibhv19} $|$
+    \href{https://vaibhv19.dev}{vaibhv19.dev}
     \vspace{-8pt}
 \end{center}
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, JavaScript, SQL} \\
+     \textbf{Backend}{: Django, Django REST Framework, Celery, Django Channels, LangGraph, Google Gemini API} \\
+     \textbf{Frontend}{: React, Vite, Tailwind CSS, Zustand} \\
+     \textbf{Database}{: PostgreSQL, pgvector, Redis} \\
+     \textbf{Tools}{: AWS (EC2, RDS, S3), Docker, Docker Compose, CI/CD, Git, Prometheus, Linux} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -122,49 +131,6 @@
     \small{\item{\textbf{Coursework:} Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Network}}
     \vspace{-10pt}
 \end{itemize}
-
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Python, JavaScript, SQL} \\
-     \textbf{Backend}{: Django, Django REST Framework, Celery, Django Channels, LangGraph, Google Gemini API} \\
-     \textbf{Frontend}{: React, Vite, Tailwind CSS, Zustand} \\
-     \textbf{Database}{: PostgreSQL, pgvector, Redis} \\
-     \textbf{Tools}{: AWS (EC2, RDS, S3), Docker, Docker Compose, CI/CD, Git, Prometheus, Linux} \\
-    }}
- \end{itemize}
- \vspace{-12pt}
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
-\resumeProjectHeading
-    {\textbf{Shard} $|$ \href{https://github.com/vaibhv19/Shard}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed an in-memory, distributed key-value cache engine from scratch in Python/Django REST Framework, implementing $O(1)$ LRU (sentinel doubly-linked list) and LFU (frequency-bucket) eviction strategies under explicit thread synchronization.}
-        \resumeItem{Designed a client-side consistent hashing ring (Murmur3-32, 150 virtual nodes per instance) with a transparent HTTP proxy router to deterministically partition and forward requests across a static multi-node cluster.}
-        \resumeItem{Built dual expiration mechanics pairing passive on-access checks with an adaptive background sweeper thread, alongside Prometheus telemetry and concurrency stress tests validating zero data corruption under thread contention.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{Foundry} $|$ \href{https://github.com/vaibhv19/Foundry}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a multi-agent consensus engine (Django, LangGraph) orchestrating an iterative debate loop between Investor, Product Manager, and Tech Lead agent personas, with automated tie-breaking after 5 iterations.}
-        \resumeItem{Engineered a relational Decision Memory Engine with Pydantic structured extraction and PostgreSQL dependency tracking, enabling deterministic conflict detection, cascading overrides, and point-in-time version rollbacks.}
-        \resumeItem{Implemented an asynchronous streaming runtime using Celery background workers, Redis channel layers, and Django Channels WebSockets to stream real-time agent token output to a React/Zustand frontend.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{StudyLink} $|$ \href{https://github.com/vaibhv19/StudyLink}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a full-stack academic platform (Django REST Framework, React 18) combining a document-scoped RAG assistant with a peer-to-peer giveaway marketplace for course materials and study items.}
-        \resumeItem{Built a Retrieval-Augmented Generation pipeline: PDF ingestion with recursive chunking, 768-dimension embeddings via the Gemini API, and PostgreSQL pgvector cosine-similarity search returning grounded answers with exact page citations.}
-        \resumeItem{Implemented an ACID-compliant listing state machine (AVAILABLE $\rightarrow$ REQUESTED $\rightarrow$ GIVEN\_AWAY) using row-level pessimistic locking (\texttt{select\_for\_update}) to eliminate race conditions during concurrent item claims.}
-    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
 
 %-----------INTERNSHIP / TRAINING PROGRAM-----------
 \section{Internship/Training Program}
@@ -193,11 +159,41 @@
   \resumeSubHeadingListEnd
 \vspace{-12pt}
 
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-3pt}
+    \resumeSubHeadingListStart
+\resumeProjectHeading
+    {\textbf{Shard} $|$ \href{https://github.com/vaibhv19/Shard}{\underline{github.com/vaibhv19/Shard}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed an in-memory, distributed key-value cache engine from scratch in Python/Django REST Framework, implementing $O(1)$ LRU (sentinel doubly-linked list) and LFU (frequency-bucket) eviction strategies under explicit thread synchronization.}
+        \resumeItem{Designed a client-side consistent hashing ring (Murmur3-32, 150 virtual nodes per instance) with a transparent HTTP proxy router to deterministically partition and forward requests across a static multi-node cluster.}
+        \resumeItem{Built dual expiration mechanics pairing passive on-access checks with an adaptive background sweeper thread, alongside Prometheus telemetry and concurrency stress tests validating zero data corruption under thread contention.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{Foundry} $|$ \href{https://github.com/vaibhv19/Foundry}{\underline{github.com/vaibhv19/Foundry}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a multi-agent consensus engine (Django, LangGraph) orchestrating an iterative debate loop between Investor, Product Manager, and Tech Lead agent personas, with automated tie-breaking after 5 iterations.}
+        \resumeItem{Engineered a relational Decision Memory Engine with Pydantic structured extraction and PostgreSQL dependency tracking, enabling deterministic conflict detection, cascading overrides, and point-in-time version rollbacks.}
+        \resumeItem{Implemented an asynchronous streaming runtime using Celery background workers, Redis channel layers, and Django Channels WebSockets to stream real-time agent token output to a React/Zustand frontend.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{StudyLink} $|$ \href{https://github.com/vaibhv19/StudyLink}{\underline{github.com/vaibhv19/StudyLink}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a full-stack academic platform (Django REST Framework, React 18) combining a document-scoped RAG assistant with a peer-to-peer giveaway marketplace for course materials and study items.}
+        \resumeItem{Built a Retrieval-Augmented Generation pipeline: PDF ingestion with recursive chunking, 768-dimension embeddings via the Gemini API, and PostgreSQL pgvector cosine-similarity search returning grounded answers with exact page citations.}
+        \resumeItem{Implemented an ACID-compliant listing state machine (AVAILABLE $\rightarrow$ REQUESTED $\rightarrow$ GIVEN\_AWAY) using row-level pessimistic locking (\texttt{select\_for\_update}) to eliminate race conditions during concurrent item claims.}
+    \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-12pt}
+
 %-----------ACHIEVEMENTS-----------
 \section{Achievements}
       \resumeItemListStart
 \resumeItem{Built 11+ software projects across AI, distributed systems, and full-stack development, each shipped as either a live deployment or a run-ready open-source repository.}
-  \vspace{-16pt}
+  \vspace{-4pt}
 \resumeItem{Solved 300+ algorithmic problems on LeetCode, with continued daily practice across core data structures and algorithmic patterns.}
      \resumeItemListEnd
 \end{document}

@@ -1,4 +1,4 @@
-%-------------------------
+﻿%-------------------------
 % Resume in Latex
 % Author : Vaibhav Gupta
 % Track  : AI Engineer
@@ -11,7 +11,6 @@
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
@@ -19,7 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
@@ -63,10 +61,9 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \textbf{#1} $|$ \textit{\small #3} \\
+    \textit{\small #4} $|$ \textit{\small #2}
+    \vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -78,9 +75,8 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
+    \small #1 $|$ \textbf{\small #2}
+    \vspace{-3pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -98,17 +94,30 @@
 
 \begin{document}
 
-%----------HEADING----------
+%----------HEADING (icons removed, plain visible text)----------
 
 \begin{center}
     {\Huge \scshape Vaibhav Gupta} \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +91 92080 12172 ~
-    \href{mailto:vaibhv19.business@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{Email}} ~
-    \href{https://linkedin.com/in/vaibhv19}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
-    \href{https://github.com/vaibhv19}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://vaibhv19.dev}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \small Greater Noida, India $|$ +91 92080 12172 $|$
+    \href{mailto:vaibhv19.business@gmail.com}{vaibhv19.business@gmail.com} $|$
+    \href{https://linkedin.com/in/vaibhv19}{linkedin.com/in/vaibhv19} $|$
+    \href{https://github.com/vaibhv19}{github.com/vaibhv19} $|$
+    \href{https://vaibhv19.dev}{vaibhv19.dev}
     \vspace{-8pt}
 \end{center}
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, Java, JavaScript, SQL} \\
+     \textbf{AI/ML \& Agentic Systems}{: LangGraph (Multi-Agent Orchestration), Retrieval-Augmented Generation (RAG), Hybrid Search (Vector + BM25), Prompt Engineering, LLM Evaluation \& Regression Testing, Vector Databases (pgvector)} \\
+     \textbf{Backend}{: Django, Spring Boot, FastAPI, Celery, Django Channels (ASGI), REST APIs, JWT Auth} \\
+     \textbf{Infrastructure/Tools}{: Docker (Docker SDK, Sandboxing), Redis, PostgreSQL, WebSockets, Pytest, Git} \\
+     \textbf{Frontend}{: React} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -122,49 +131,6 @@
     \small{\item{\textbf{Coursework:} Artificial Intelligence, Database Management Systems, Operating Systems, Computer Network}}
     \vspace{-10pt}
 \end{itemize}
-
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Python, Java, JavaScript, SQL} \\
-     \textbf{AI/ML \& Agentic Systems}{: LangGraph (Multi-Agent Orchestration), Retrieval-Augmented Generation (RAG), Hybrid Search (Vector + BM25), Prompt Engineering, LLM Evaluation \& Regression Testing, Vector Databases (pgvector)} \\
-     \textbf{Backend}{: Django, Spring Boot, FastAPI, Celery, Django Channels (ASGI), REST APIs, JWT Auth} \\
-     \textbf{Infrastructure/Tools}{: Docker (Docker SDK, Sandboxing), Redis, PostgreSQL, WebSockets, Pytest, Git} \\
-     \textbf{Frontend}{: React} \\
-    }}
- \end{itemize}
- \vspace{-12pt}
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
-\resumeProjectHeading
-    {\textbf{Vigil} $|$ \href{https://github.com/vaibhv19/Vigil}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed an isolated, ephemeral sandbox (Docker SDK) that provisions unprivileged, containerized runtimes per agent tool call with restricted filesystem access and capped CPU/memory/time limits, reliably torn down on crash or timeout.}
-        \resumeItem{Developed a deterministic evaluation harness that scores agent runs pass/fail against pre-defined tasks with known-correct outcomes, replacing subjective review with hard accuracy metrics.}
-        \resumeItem{Implemented a tool-execution loop tracker that flags risky agent behavior -- excessive repeated calls, filesystem writes outside the sandbox, unexpected process spawning -- logging every run to PostgreSQL for auditability.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{Phoenix} $|$ \href{https://github.com/vaibhv19/phoenix}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a hybrid retrieval pipeline (vector + BM25 keyword search) over technical documentation, outperforming vector-only search on exact-match terms like config keys and exception names.}
-        \resumeItem{Implemented a confidence-scoring layer on retrieved chunks with fallback strategies -- query rewriting, re-ranking, or asking a clarifying question -- instead of answering on low-confidence retrieval.}
-        \resumeItem{Developed a Spring Boot API layer integrated with a Python AI engine for ingestion/embeddings, paired with a React chat interface surfacing source citations and confidence with every answer.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{Foundry} $|$ \href{https://github.com/vaibhv19/Foundry}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a multi-agent debate loop in LangGraph where Investor, Product Manager, and Tech Lead personas negotiate business viability, product scope, and system architecture from a single startup concept, with an automated Tie-Breaker node forcing consensus after 5 unresolved iterations.}
-        \resumeItem{Engineered a relational Decision Memory Engine that extracts durable design commitments from agent output via structured Pydantic parsing into PostgreSQL, tracking cross-domain dependency graphs to deterministically detect contradictions and cascade overrides across sections without bloating prompt context with raw transcripts.}
-        \resumeItem{Implemented targeted section regeneration with point-in-time version rollback -- re-running only the necessary agent sub-sequence against immutable upstream constraints -- alongside async Celery/Redis task processing that streams agent reasoning tokens and lifecycle events to a React 19/Zustand frontend over authenticated Django Channels WebSockets.}
-    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
 
 %-----------INTERNSHIP / TRAINING PROGRAM-----------
 \section{Internship/Training Program}
@@ -193,11 +159,41 @@
   \resumeSubHeadingListEnd
 \vspace{-12pt}
 
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-3pt}
+    \resumeSubHeadingListStart
+\resumeProjectHeading
+    {\textbf{Vigil} $|$ \href{https://github.com/vaibhv19/Vigil}{\underline{github.com/vaibhv19/Vigil}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed an isolated, ephemeral sandbox (Docker SDK) that provisions unprivileged, containerized runtimes per agent tool call with restricted filesystem access and capped CPU/memory/time limits, reliably torn down on crash or timeout.}
+        \resumeItem{Developed a deterministic evaluation harness that scores agent runs pass/fail against pre-defined tasks with known-correct outcomes, replacing subjective review with hard accuracy metrics.}
+        \resumeItem{Implemented a tool-execution loop tracker that flags risky agent behavior -- excessive repeated calls, filesystem writes outside the sandbox, unexpected process spawning -- logging every run to PostgreSQL for auditability.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{Phoenix} $|$ \href{https://github.com/vaibhv19/phoenix}{\underline{github.com/vaibhv19/phoenix}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a hybrid retrieval pipeline (vector + BM25 keyword search) over technical documentation, outperforming vector-only search on exact-match terms like config keys and exception names.}
+        \resumeItem{Implemented a confidence-scoring layer on retrieved chunks with fallback strategies -- query rewriting, re-ranking, or asking a clarifying question -- instead of answering on low-confidence retrieval.}
+        \resumeItem{Developed a Spring Boot API layer integrated with a Python AI engine for ingestion/embeddings, paired with a React chat interface surfacing source citations and confidence with every answer.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{Foundry} $|$ \href{https://github.com/vaibhv19/Foundry}{\underline{github.com/vaibhv19/Foundry}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a multi-agent debate loop in LangGraph where Investor, Product Manager, and Tech Lead personas negotiate business viability, product scope, and system architecture from a single startup concept, with an automated Tie-Breaker node forcing consensus after 5 unresolved iterations.}
+        \resumeItem{Engineered a relational Decision Memory Engine that extracts durable design commitments from agent output via structured Pydantic parsing into PostgreSQL, tracking cross-domain dependency graphs to deterministically detect contradictions and cascade overrides across sections without bloating prompt context with raw transcripts.}
+        \resumeItem{Implemented targeted section regeneration with point-in-time version rollback -- re-running only the necessary agent sub-sequence against immutable upstream constraints -- alongside async Celery/Redis task processing that streams agent reasoning tokens and lifecycle events to a React 19/Zustand frontend over authenticated Django Channels WebSockets.}
+    \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-12pt}
+
 %-----------ACHIEVEMENTS-----------
 \section{Achievements}
       \resumeItemListStart
 \resumeItem{Built 11+ software projects across AI, distributed systems, and full-stack development, each shipped as either a live deployment or a run-ready open-source repository.}
-  \vspace{-16pt}
+  \vspace{-4pt}
 \resumeItem{Solved 300+ algorithmic problems on LeetCode, with continued daily practice across core data structures and algorithmic patterns.}
      \resumeItemListEnd
 \end{document}

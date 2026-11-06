@@ -1,4 +1,4 @@
-%-------------------------
+﻿%-------------------------
 % Resume in Latex
 % Author : Vaibhav Gupta
 % Track  : Cloud \& DevOps
@@ -11,7 +11,6 @@
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
@@ -19,7 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
@@ -63,10 +61,9 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \textbf{#1} $|$ \textit{\small #3} \\
+    \textit{\small #4} $|$ \textit{\small #2}
+    \vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -78,9 +75,8 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
+    \small #1 $|$ \textbf{\small #2}
+    \vspace{-3pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -98,17 +94,30 @@
 
 \begin{document}
 
-%----------HEADING----------
+%----------HEADING (icons removed, plain visible text)----------
 
 \begin{center}
     {\Huge \scshape Vaibhav Gupta} \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +91 92080 12172 ~
-    \href{mailto:vaibhv19.business@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{Email}} ~
-    \href{https://linkedin.com/in/vaibhv19}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
-    \href{https://github.com/vaibhv19}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://vaibhv19.dev}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \small Greater Noida, India $|$ +91 92080 12172 $|$
+    \href{mailto:vaibhv19.business@gmail.com}{vaibhv19.business@gmail.com} $|$
+    \href{https://linkedin.com/in/vaibhv19}{linkedin.com/in/vaibhv19} $|$
+    \href{https://github.com/vaibhv19}{github.com/vaibhv19} $|$
+    \href{https://vaibhv19.dev}{vaibhv19.dev}
     \vspace{-8pt}
 \end{center}
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Java (OOPs, Multithreading), Python, TypeScript, SQL} \\
+     \textbf{Cloud \& Infrastructure}{: AWS (EC2, RDS, S3), Docker, Docker Compose, Nginx, Linux (EC2 Administration)} \\
+     \textbf{CI/CD \& Version Control}{: GitHub Actions (Self-Hosted Runner), Git, Flyway (Schema Migrations)} \\
+     \textbf{Monitoring \& Testing}{: Prometheus, Grafana, Pytest, Locust} \\
+     \textbf{Backend \& Data}{: Spring Boot, Node.js/Express, FastAPI, PostgreSQL, Redis, Elasticsearch} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -122,49 +131,6 @@
     \small{\item{\textbf{Coursework:} Operating Systems, Computer Network, Database Management Systems, Object-Oriented Programming}}
     \vspace{-10pt}
 \end{itemize}
-
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Java (OOPs, Multithreading), Python, TypeScript, SQL} \\
-     \textbf{Cloud \& Infrastructure}{: AWS (EC2, RDS, S3), Docker, Docker Compose, Nginx, Linux (EC2 Administration)} \\
-     \textbf{CI/CD \& Version Control}{: GitHub Actions (Self-Hosted Runner), Git, Flyway (Schema Migrations)} \\
-     \textbf{Monitoring \& Testing}{: Prometheus, Grafana, Pytest, Locust} \\
-     \textbf{Backend \& Data}{: Spring Boot, Node.js/Express, FastAPI, PostgreSQL, Redis, Elasticsearch} \\
-    }}
- \end{itemize}
- \vspace{-12pt}
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
-\resumeProjectHeading
-    {\textbf{Trajectory} $|$ \href{https://github.com/vaibhv19/trajectory}{\underline{GitHub}} $|$ \href{https://trajectory.vaibhv19.dev}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a full-stack career management platform (Spring Boot 3, React 19, PostgreSQL) with JWT/OAuth2 authentication, replacing manual spreadsheet-based application tracking.}
-        \resumeItem{Deployed a production AWS infrastructure (EC2, RDS, S3) using Docker Compose and an Nginx reverse proxy, automated end-to-end via a self-hosted GitHub Actions CI/CD pipeline.}
-        \resumeItem{Managed database changes through Flyway-versioned schema migrations and ran scheduled background jobs for ghost-application detection in production.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{Email Job Scheduler} $|$ \href{https://github.com/vaibhv19/Email-Job-Scheduler}{\underline{GitHub}} $|$ \href{https://email-job-scheduler.vaibhv19.dev}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a distributed email scheduling engine (Node.js, TypeScript, BullMQ) using Redis-backed delayed jobs with PostgreSQL persistence and Elasticsearch for full-text search, containerized with Docker.}
-        \resumeItem{Deployed the API, worker, and data stores (Redis, PostgreSQL, Elasticsearch) on AWS with the React dashboard on Vercel, running as a live end-to-end system.}
-        \resumeItem{Implemented atomic per-sender rate limiting (minimum-interval spacing and sliding hourly quotas) using Redis Lua scripts, keeping limits correct across concurrent workers.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{Cairn} $|$ \href{https://github.com/vaibhv19/Cairn}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a distributed in-memory cache service (Java 21, Spring Boot) using virtual threads and a Murmur3-32 consistent hashing ring (150 virtual nodes per instance) with a pooled WebClient proxy router for deterministic cluster key routing.}
-        \resumeItem{Implemented pluggable LRU and LFU eviction policies with TTL expiration (passive on-access checks plus an adaptive background sweeper).}
-        \resumeItem{Instrumented the service with Prometheus metrics and Grafana dashboards to monitor cache behavior and latency.}
-    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
 
 %-----------INTERNSHIP / TRAINING PROGRAM-----------
 \section{Internship/Training Program}
@@ -193,11 +159,41 @@
   \resumeSubHeadingListEnd
 \vspace{-12pt}
 
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-3pt}
+    \resumeSubHeadingListStart
+\resumeProjectHeading
+    {\textbf{Trajectory} $|$ \href{https://github.com/vaibhv19/trajectory}{\underline{github.com/vaibhv19/trajectory}} $|$ \href{https://trajectory.vaibhv19.dev}{\underline{trajectory.vaibhv19.dev}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a full-stack career management platform (Spring Boot 3, React 19, PostgreSQL) with JWT/OAuth2 authentication, replacing manual spreadsheet-based application tracking.}
+        \resumeItem{Deployed a production AWS infrastructure (EC2, RDS, S3) using Docker Compose and an Nginx reverse proxy, automated end-to-end via a self-hosted GitHub Actions CI/CD pipeline.}
+        \resumeItem{Managed database changes through Flyway-versioned schema migrations and ran scheduled background jobs for ghost-application detection in production.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{Email Job Scheduler} $|$ \href{https://github.com/vaibhv19/Email-Job-Scheduler}{\underline{github.com/vaibhv19/Email-Job-Scheduler}} $|$ \href{https://email-job-scheduler.vaibhv19.dev}{\underline{email-job-scheduler.vaibhv19.dev}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a distributed email scheduling engine (Node.js, TypeScript, BullMQ) using Redis-backed delayed jobs with PostgreSQL persistence and Elasticsearch for full-text search, containerized with Docker.}
+        \resumeItem{Deployed the API, worker, and data stores (Redis, PostgreSQL, Elasticsearch) on AWS with the React dashboard on Vercel, running as a live end-to-end system.}
+        \resumeItem{Implemented atomic per-sender rate limiting (minimum-interval spacing and sliding hourly quotas) using Redis Lua scripts, keeping limits correct across concurrent workers.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{Cairn} $|$ \href{https://github.com/vaibhv19/Cairn}{\underline{github.com/vaibhv19/Cairn}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a distributed in-memory cache service (Java 21, Spring Boot) using virtual threads and a Murmur3-32 consistent hashing ring (150 virtual nodes per instance) with a pooled WebClient proxy router for deterministic cluster key routing.}
+        \resumeItem{Implemented pluggable LRU and LFU eviction policies with TTL expiration (passive on-access checks plus an adaptive background sweeper).}
+        \resumeItem{Instrumented the service with Prometheus metrics and Grafana dashboards to monitor cache behavior and latency.}
+    \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-12pt}
+
 %-----------ACHIEVEMENTS-----------
 \section{Achievements}
       \resumeItemListStart
 \resumeItem{Built 11+ software projects across AI, distributed systems, and full-stack development, each shipped as either a live deployment or a run-ready open-source repository.}
-  \vspace{-16pt}
+  \vspace{-4pt}
 \resumeItem{Solved 300+ algorithmic problems on LeetCode, with continued daily practice across core data structures and algorithmic patterns.}
      \resumeItemListEnd
 \end{document}

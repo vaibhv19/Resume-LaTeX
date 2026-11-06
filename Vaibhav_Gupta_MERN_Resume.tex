@@ -1,4 +1,4 @@
-%-------------------------
+﻿%-------------------------
 % Resume in Latex
 % Author : Vaibhav Gupta
 % Track  : MERN Stack
@@ -11,7 +11,6 @@
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
@@ -19,7 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
@@ -63,10 +61,9 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \textbf{#1} $|$ \textit{\small #3} \\
+    \textit{\small #4} $|$ \textit{\small #2}
+    \vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -78,9 +75,8 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
+    \small #1 $|$ \textbf{\small #2}
+    \vspace{-3pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -98,17 +94,30 @@
 
 \begin{document}
 
-%----------HEADING----------
+%----------HEADING (icons removed, plain visible text)----------
 
 \begin{center}
     {\Huge \scshape Vaibhav Gupta} \\ \vspace{1pt}
-    \small \raisebox{-0.1\height}\faPhone\ +91 92080 12172 ~
-    \href{mailto:vaibhv19.business@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{Email}} ~
-    \href{https://linkedin.com/in/vaibhv19}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
-    \href{https://github.com/vaibhv19}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://vaibhv19.dev}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \small Greater Noida, India $|$ +91 92080 12172 $|$
+    \href{mailto:vaibhv19.business@gmail.com}{vaibhv19.business@gmail.com} $|$
+    \href{https://linkedin.com/in/vaibhv19}{linkedin.com/in/vaibhv19} $|$
+    \href{https://github.com/vaibhv19}{github.com/vaibhv19} $|$
+    \href{https://vaibhv19.dev}{vaibhv19.dev}
     \vspace{-8pt}
 \end{center}
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript (ES6+), TypeScript, Java, SQL} \\
+     \textbf{Frontend}{: React (18/19), Redux/Zustand, Tailwind CSS, Vite} \\
+     \textbf{Backend}{: Node.js, Express.js, REST APIs, JWT Authentication, BullMQ} \\
+     \textbf{Database}{: MongoDB, Mongoose, PostgreSQL, Redis, Elasticsearch} \\
+     \textbf{Tools}{: Git, Docker, AWS (EC2, S3), CI/CD, Vercel, Nginx} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -122,49 +131,6 @@
     \small{\item{\textbf{Coursework:} Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Network}}
     \vspace{-10pt}
 \end{itemize}
-
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0in, label={}]
-    \small{\item{
-     \textbf{Languages}{: JavaScript (ES6+), TypeScript, Java, SQL} \\
-     \textbf{Frontend}{: React (18/19), Redux/Zustand, Tailwind CSS, Vite} \\
-     \textbf{Backend}{: Node.js, Express.js, REST APIs, JWT Authentication, BullMQ} \\
-     \textbf{Database}{: MongoDB, Mongoose, PostgreSQL, Redis, Elasticsearch} \\
-     \textbf{Tools}{: Git, Docker, AWS (EC2, S3), CI/CD, Vercel, Nginx} \\
-    }}
- \end{itemize}
- \vspace{-12pt}
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
-\resumeProjectHeading
-    {\textbf{Email Job Scheduler} $|$ \href{https://github.com/vaibhv19/Email-Job-Scheduler}{\underline{GitHub}} $|$ \href{https://email-job-scheduler.vaibhv19.dev}{\underline{Live Demo}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Developed a distributed email scheduling engine (Node.js, Express.js, TypeScript, React) using BullMQ delayed jobs on Redis with PostgreSQL persistence, containerized with Docker and deployed on AWS with the dashboard on Vercel.}
-        \resumeItem{Implemented atomic per-sender rate limiting (minimum-interval spacing and sliding hourly quotas) using Redis Lua scripts, keeping limits correct across concurrent workers.}
-        \resumeItem{Built a React dashboard for batch CSV recipient uploads, queue monitoring, and Ethereal SMTP preview capture, with Elasticsearch-powered full-text search across scheduled and delivered emails.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{LinkUp} $|$ \href{https://github.com/vaibhv19/LinkUp}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Built a college social-media backend (Node.js, Express.js, MongoDB/Mongoose) with a REST API and a server-rendered EJS frontend, implementing JWT authentication delivered via httpOnly cookies and bcrypt password hashing.}
-        \resumeItem{Implemented core social features across 15+ REST endpoints: paginated post feeds, idempotent like/unlike, threaded comments, and follow/unfollow relationships with follower/following stats.}
-        \resumeItem{Enforced server-side, role-based authorization (owner-only vs. admin moderation) on every write path, validated all input with express-validator, and engineered an automatic mongodb-memory-server fallback for zero-config local development.}
-    \resumeItemListEnd
-          \vspace{-13pt}
-\resumeProjectHeading
-    {\textbf{General Store Ledger} $|$ \href{https://github.com/vaibhv19/general-store-ledger}{\underline{GitHub}}}{2026}
-    \resumeItemListStart
-        \resumeItem{Built a full-stack MERN e-commerce app (React, Vite, Tailwind CSS, Node.js/Express, MongoDB/Mongoose) with a product catalog, cart, checkout, and order history, proxying live product data from the DummyJSON API.}
-        \resumeItem{Implemented JWT authentication via httpOnly/sameSite cookies with bcrypt password hashing, and Context API-based cart and auth state management on the frontend.}
-        \resumeItem{Hardened checkout against client-side tampering by recalculating order totals server-side from freshly fetched product prices, and enforced ownership validation on all order-history endpoints.}
-    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
 
 %-----------INTERNSHIP / TRAINING PROGRAM-----------
 \section{Internship/Training Program}
@@ -193,11 +159,41 @@
   \resumeSubHeadingListEnd
 \vspace{-12pt}
 
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-3pt}
+    \resumeSubHeadingListStart
+\resumeProjectHeading
+    {\textbf{Email Job Scheduler} $|$ \href{https://github.com/vaibhv19/Email-Job-Scheduler}{\underline{github.com/vaibhv19/Email-Job-Scheduler}} $|$ \href{https://email-job-scheduler.vaibhv19.dev}{\underline{email-job-scheduler.vaibhv19.dev}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Developed a distributed email scheduling engine (Node.js, Express.js, TypeScript, React) using BullMQ delayed jobs on Redis with PostgreSQL persistence, containerized with Docker and deployed on AWS with the dashboard on Vercel.}
+        \resumeItem{Implemented atomic per-sender rate limiting (minimum-interval spacing and sliding hourly quotas) using Redis Lua scripts, keeping limits correct across concurrent workers.}
+        \resumeItem{Built a React dashboard for batch CSV recipient uploads, queue monitoring, and Ethereal SMTP preview capture, with Elasticsearch-powered full-text search across scheduled and delivered emails.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{LinkUp} $|$ \href{https://github.com/vaibhv19/LinkUp}{\underline{github.com/vaibhv19/LinkUp}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Built a college social-media backend (Node.js, Express.js, MongoDB/Mongoose) with a REST API and a server-rendered EJS frontend, implementing JWT authentication delivered via httpOnly cookies and bcrypt password hashing.}
+        \resumeItem{Implemented core social features across 15+ REST endpoints: paginated post feeds, idempotent like/unlike, threaded comments, and follow/unfollow relationships with follower/following stats.}
+        \resumeItem{Enforced server-side, role-based authorization (owner-only vs. admin moderation) on every write path, validated all input with express-validator, and engineered an automatic mongodb-memory-server fallback for zero-config local development.}
+    \resumeItemListEnd
+          \vspace{-1pt}
+\resumeProjectHeading
+    {\textbf{General Store Ledger} $|$ \href{https://github.com/vaibhv19/general-store-ledger}{\underline{github.com/vaibhv19/general-store-ledger}}}{2026}
+    \resumeItemListStart
+        \resumeItem{Built a full-stack MERN e-commerce app (React, Vite, Tailwind CSS, Node.js/Express, MongoDB/Mongoose) with a product catalog, cart, checkout, and order history, proxying live product data from the DummyJSON API.}
+        \resumeItem{Implemented JWT authentication via httpOnly/sameSite cookies with bcrypt password hashing, and Context API-based cart and auth state management on the frontend.}
+        \resumeItem{Hardened checkout against client-side tampering by recalculating order totals server-side from freshly fetched product prices, and enforced ownership validation on all order-history endpoints.}
+    \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-12pt}
+
 %-----------ACHIEVEMENTS-----------
 \section{Achievements}
       \resumeItemListStart
 \resumeItem{Built 11+ software projects across AI, distributed systems, and full-stack development, each shipped as either a live deployment or a run-ready open-source repository.}
-  \vspace{-16pt}
+  \vspace{-4pt}
 \resumeItem{Solved 300+ algorithmic problems on LeetCode, with continued daily practice across core data structures and algorithmic patterns.}
      \resumeItemListEnd
 \end{document}
